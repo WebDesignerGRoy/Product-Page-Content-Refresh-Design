@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Wireless Headphones | TechStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+        
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        
+        .navbar-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0073aa;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .navbar-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .navbar-menu li {
+            margin-left: 25px;
+        }
+        
+        .navbar-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-menu a:hover {
+            color: #0073aa;
+        }
+        
+        .navbar-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #0073aa;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .navbar-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-icons a {
+            color: #333;
+            font-size: 20px;
+            margin-left: 20px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .navbar-icons a:hover {
+            color: #0073aa;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .navbar-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+        }
+        
+        .navbar-toggle span {
+            height: 3px;
+            width: 100%;
+            background-color: #333;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Product Layout Improvements */
+        .single-product .product {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .single-product .product {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* Image Gallery Enhancements */
+        .woocommerce-product-gallery {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .woocommerce-product-gallery__image {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .woocommerce-product-gallery__image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .woocommerce-product-gallery__image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Flexslider Thumbnails */
+        .flex-control-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .flex-control-thumbs li {
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .flex-control-thumbs li:hover,
+        .flex-control-thumbs li.flex-active {
+            border-color: #0073aa;
+        }
+
+        .flex-control-thumbs li img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Summary Styling */
+        .summary.entry-summary {
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Product Title */
+        .product_title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            color: #1a1a1a;
+        }
+
+        @media (max-width: 768px) {
+            .product_title {
+                font-size: 24px;
+            }
+        }
+
+        /* Rating Section */
+        .custom-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .star-rating {
+            color: #ffa200;
+            font-size: 16px;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Price Section */
+        .price-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c2c2c;
+        }
+
+        .price del {
+            color: #999;
+            font-size: 18px;
+            font-weight: 400;
+            margin-right: 8px;
+        }
+
+        .sale-badge {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Product Excerpt */
+        .product-excerpt {
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .product-excerpt ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .product-excerpt li {
+            margin-bottom: 8px;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #0073aa;
+            font-weight: 600;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* Add to Cart Section */
+        .cart-section {
+            margin-bottom: 25px;
+        }
+
+        .quantity {
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .quantity input {
+            width: 60px;
+            height: 42px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .single_add_to_cart_button {
+            background: #0073aa;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .single_add_to_cart_button:hover {
+            background: #005a87;
+        }
+
+        /* Wishlist Button */
+        .yith-wcwl-add-to-wishlist {
+            display: inline-block;
+            margin-left: 15px;
+            vertical-align: middle;
+        }
+
+        .wishlist-button {
+            background: none;
+            border: 1px solid #ddd;
+            color: #666;
+            padding: 12px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-button:hover {
+            background: #f8f8f8;
+            color: #e74c3c;
+        }
+
+        /* Product Meta */
+        .product-meta {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .product-meta > div {
+            margin-bottom: 8px;
+        }
+
+        .product-meta > div:last-child {
+            margin-bottom: 0;
+        }
+
+        .product-meta span {
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .woocommerce-tabs {
+            margin-top: 40px;
+            clear: both;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tabs li {
+            list-style: none;
+        }
+
+        .tabs li a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #666;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tabs li.active a {
+            color: #0073aa;
+            border-bottom-color: #0073aa;
+        }
+
+        .panel {
+            display: none;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Specifications Tab */
+        .specifications-content h2 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .specifications-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .specifications-content table th,
+        .specifications-content table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .specifications-content table th {
+            background: #f8f8f8;
+            font-weight: 600;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .flex-control-thumbs li {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .price {
+                font-size: 20px;
+            }
+            
+            .single_add_to_cart_button {
+                width: 100%;
+                margin-top: 10px;
+            }
+            
+            .yith-wcwl-add-to-wishlist {
+                display: block;
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tabs li a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            /* Navbar Mobile Styles */
+            .navbar-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: #fff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 20px 0;
+            }
+            
+            .navbar-menu.active {
+                left: 0;
+            }
+            
+            .navbar-menu li {
+                margin: 15px 0;
+            }
+            
+            .navbar-toggle {
+                display: flex;
+            }
+            
+            .navbar-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .navbar-toggle.active span:nth-child(1) {
+                transform: translateY(9px) rotate(45deg);
+            }
+            
+            .navbar-toggle.active span:nth-child(3) {
+                transform: translateY(-9px) rotate(-45deg);
+            }
+        }
+
+        /* Sticky Add to Cart */
+        .sticky-cart {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sticky-cart .product-info {
+            flex: 1;
+        }
+
+        .sticky-cart .product-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .sticky-cart .product-price {
+            color: #0073aa;
+            font-weight: 700;
+        }
+
+        .sticky-cart .cart-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sticky-cart .quantity {
+            margin: 0;
+        }
+
+        .sticky-cart .single_add_to_cart_button {
+            margin: 0;
+        }
+
+        /* Table Responsive */
+        .table-responsive {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">
+                <i class="fas fa-headphones"></i>
+                TechStore
+            </a>
+            
+            <ul class="navbar-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            
+            <div class="navbar-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <div class="navbar-toggle" id="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="single-product">
+        <div class="product">
+            <!-- Product Gallery -->
+            <div class="woocommerce-product-gallery">
+                <div class="woocommerce-product-gallery__image">
+                    <img src="https://i.postimg.cc/9f1Pg418/hp.jpg" alt="Premium Wireless Headphones">
+                </div>
+                <div class="flex-control-thumbs">
+                    <li class="flex-active"><img src="https://i.postimg.cc/9f1Pg418/hp.jpg" alt="Front view"></li>
+                    <li><img src="https://i.postimg.cc/sxJZxq8T/hpb.jpg" alt="Side view"></li>
+                    <li><img src="https://i.postimg.cc/mZ9jBrrH/hps.jpg" alt="Back view"></li>
+                    <li><img src="https://i.postimg.cc/c1cKRq9h/hpd.jpg" alt="Detail view"></li>
+                </div>
+            </div>
+
+            <!-- Product Summary -->
+            <div class="summary entry-summary">
+                <h1 class="product_title">Premium Wireless Headphones</h1>
+                
+                <div class="custom-rating">
+                    <div class="star-rating">
+                        <span style="width: 80%"></span>
+                    </div>
+                    <span class="rating-count">(24 reviews)</span>
+                </div>
+                
+                <div class="price-wrapper">
+                    <span class="price">
+                        <del>$199.99</del>
+                        <ins>$149.99</ins>
+                    </span>
+                    <span class="sale-badge">Sale!</span>
+                </div>
+                
+                <div class="product-excerpt">
+                    <p>Experience premium sound quality with our latest wireless headphones. Designed for audiophiles who demand the best in audio performance and comfort.</p>
+                    <ul>
+                        <li>Active Noise Cancellation</li>
+                        <li>30-hour battery life</li>
+                        <li>Premium leather cushions</li>
+                        <li>Bluetooth 5.0 connectivity</li>
+                    </ul>
+                    <a href="#tab-description" class="read-more">Read full details</a>
+                </div>
+                
+                <div class="cart-section">
+                    <form class="cart" method="post" enctype='multipart/form-data'>
+                        <div class="quantity">
+                            <input type="number" step="1" min="1" max="10" name="quantity" value="1" title="Qty" class="input-text qty text" size="4">
+                        </div>
+                        <button type="submit" name="add-to-cart" value="123" class="single_add_to_cart_button button alt">Add to cart</button>
+                    </form>
+                    <div class="yith-wcwl-add-to-wishlist">
+                        <button class="wishlist-button">
+                            <i class="far fa-heart"></i> Add to Wishlist
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-meta">
+                    <div class="sku">SKU: <span>WH-PREMIUM-BLK</span></div>
+                    <div class="categories">Category: <span><a href="#">Audio</a>, <a href="#">Headphones</a></span></div>
+                    <div class="tags">Tags: <span><a href="#">wireless</a>, <a href="#">noise-cancelling</a>, <a href="#">bluetooth</a></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Tabs -->
+        <div class="woocommerce-tabs">
+            <ul class="tabs">
+                <li class="active"><a href="#tab-description">Description</a></li>
+                <li><a href="#tab-additional_information">Additional Information</a></li>
+                <li><a href="#tab-specifications">Specifications</a></li>
+                <li><a href="#tab-reviews">Reviews (24)</a></li>
+            </ul>
+
+            <div class="panel active" id="tab-description">
+                <h2>Product Description</h2>
+                <p>Our Premium Wireless Headphones deliver an unparalleled listening experience with cutting-edge technology and superior comfort. Designed for music lovers, professionals, and travelers who demand the best in audio performance.</p>
+                <p>Featuring advanced active noise cancellation, these headphones block out ambient noise so you can focus on your music, podcasts, or calls. The premium leather cushions provide all-day comfort, while the 30-hour battery life ensures your music never stops.</p>
+                <p>With Bluetooth 5.0 connectivity, you can enjoy seamless wireless pairing with your devices. The intuitive touch controls make it easy to adjust volume, skip tracks, and take calls without reaching for your phone.</p>
+            </div>
+
+            <div class="panel" id="tab-additional_information">
+                <h2>Additional Information</h2>
+                <table class="shop_attributes">
+                    <tr>
+                        <th>Color</th>
+                        <td>Black, Silver, Blue</td>
+                    </tr>
+                    <tr>
+                        <th>Weight</th>
+                        <td>250g</td>
+                    </tr>
+                    <tr>
+                        <th>Dimensions</th>
+                        <td>18 × 18 × 8 cm</td>
+                    </tr>
+                    <tr>
+                        <th>Warranty</th>
+                        <td>2 Years</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="panel" id="tab-specifications">
+                <div class="specifications-content">
+                    <h2>Product Specifications</h2>
+                    <div class="table-responsive">
+                        <table>
+                            <tr>
+                                <th>Driver Size</th>
+                                <td>40mm</td>
+                            </tr>
+                            <tr>
+                                <th>Frequency Response</th>
+                                <td>20Hz - 20kHz</td>
+                            </tr>
+                            <tr>
+                                <th>Impedance</th>
+                                <td>32 Ohms</td>
+                            </tr>
+                            <tr>
+                                <th>Sensitivity</th>
+                                <td>105dB</td>
+                            </tr>
+                            <tr>
+                                <th>Battery Life</th>
+                                <td>30 hours (ANC off), 25 hours (ANC on)</td>
+                            </tr>
+                            <tr>
+                                <th>Charging Time</th>
+                                <td>2 hours (full charge), 15 min (5 hours playback)</td>
+                            </tr>
+                            <tr>
+                                <th>Bluetooth Version</th>
+                                <td>5.0</td>
+                            </tr>
+                            <tr>
+                                <th>Bluetooth Range</th>
+                                <td>10 meters (33 feet)</td>
+                            </tr>
+                            <tr>
+                                <th>Noise Cancellation</th>
+                                <td>Active (ANC) with Transparency Mode</td>
+                            </tr>
+                            <tr>
+                                <th>Microphone</th>
+                                <td>4-mic array with cVc 8.0</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="tab-reviews">
+                <h2>Customer Reviews</h2>
+                <div class="review">
+                    <div class="star-rating" style="width: 100%"></div>
+                    <h3>Amazing sound quality!</h3>
+                    <p>These headphones exceeded my expectations. The noise cancellation is incredible and the battery life is as advertised.</p>
+                    <p><strong>John D.</strong> - <em>March 15, 2023</em></p>
+                </div>
+                <div class="review">
+                    <div class="star-rating" style="width: 80%"></div>
+                    <h3>Great for travel</h3>
+                    <p>Used these on a long flight and they were perfect. Comfortable for extended wear and the ANC blocked out most cabin noise.</p>
+                    <p><strong>Sarah M.</strong> - <em>February 28, 2023</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navbarMenu = document.querySelector('.navbar-menu');
+            
+            mobileMenu.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                navbarMenu.classList.toggle('active');
+            });
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.navbar-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    navbarMenu.classList.remove('active');
+                });
+            });
+            
+            // 1. Smooth scroll to description tab
+            document.querySelectorAll('.read-more').forEach(function(element) {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // 2. Image zoom enhancement
+            document.querySelectorAll('.woocommerce-product-gallery__image').forEach(function(element) {
+                element.addEventListener('click', function() {
+                    this.classList.toggle('zoomed');
+                });
+            });
+            
+            // 3. Sticky add to cart on mobile
+            if (window.innerWidth <= 768) {
+                const cartSection = document.querySelector('.cart-section');
+                const cartTop = cartSection.offsetTop;
+                
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > cartTop) {
+                        if (!document.querySelector('.sticky-cart')) {
+                            const stickyCart = document.createElement('div');
+                            stickyCart.className = 'sticky-cart';
+                            stickyCart.innerHTML = `
+                                <div class="product-info">
+                                    <div class="product-title">Premium Wireless Headphones</div>
+                                    <div class="product-price">$149.99</div>
+                                </div>
+                                <div class="cart-actions">
+                                    <div class="quantity">
+                                        <input type="number" step="1" min="1" max="10" name="quantity" value="1" title="Qty" class="input-text qty text" size="4">
+                                    </div>
+                                    <button type="submit" name="add-to-cart" value="123" class="single_add_to_cart_button button alt">Add to cart</button>
+                                </div>
+                            `;
+                            document.body.appendChild(stickyCart);
+                        }
+                    } else {
+                        const existingSticky = document.querySelector('.sticky-cart');
+                        if (existingSticky) {
+                            existingSticky.remove();
+                        }
+                    }
+                });
+            }
+            
+            // 4. Tab functionality
+            document.querySelectorAll('.tabs li a').forEach(function(tabLink) {
+                tabLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all tabs and panels
+                    document.querySelectorAll('.tabs li').forEach(function(tab) {
+                        tab.classList.remove('active');
+                    });
+                    document.querySelectorAll('.panel').forEach(function(panel) {
+                        panel.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.parentElement.classList.add('active');
+                    
+                    // Show corresponding panel
+                    const targetId = this.getAttribute('href');
+                    const targetPanel = document.querySelector(targetId);
+                    if (targetPanel) {
+                        targetPanel.classList.add('active');
+                    }
+                });
+            });
+            
+            // 5. Thumbnail gallery functionality
+            document.querySelectorAll('.flex-control-thumbs li').forEach(function(thumb) {
+                thumb.addEventListener('click', function() {
+                    // Remove active class from all thumbnails
+                    document.querySelectorAll('.flex-control-thumbs li').forEach(function(t) {
+                        t.classList.remove('flex-active');
+                    });
+                    
+                    // Add active class to clicked thumbnail
+                    this.classList.add('flex-active');
+                    
+                    // Update main image (in a real implementation, this would change the image source)
+                    const mainImage = document.querySelector('.woocommerce-product-gallery__image img');
+                    const thumbSrc = this.querySelector('img').src;
+                    // This is a simplified example - in reality, you'd have proper image URLs
+                    mainImage.src = thumbSrc.replace('80x80', '600x600');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
